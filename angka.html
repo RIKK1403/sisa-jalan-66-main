@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Angka pemain Sisa Jalan 66</title><link rel="icon" href="data:,">
+<style>
+body{margin:0;background:#120c08;color:#f3e8cc;font:17px/1.5 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:26px;line-height:1.2;margin:0 0 22px}h2{font-size:18px;margin:34px 0 10px}
+dl{display:flex;gap:44px;flex-wrap:wrap;margin:0}dt{color:#cdbf9f}dd{margin:0;font-size:44px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{font-weight:400;color:#cdbf9f;text-align:left;font-size:15px;padding:4px 0}td{padding:5px 0}
+th.n,td.n{text-align:right;width:84px}td.h{width:92px;white-space:nowrap}td.b{padding:5px 0 5px 8px}.b i{display:block;height:14px;border-radius:3px;background:#f0b63a;min-width:2px}
+p{color:#cdbf9f;font-size:15px;margin:18px 0 0;text-wrap:pretty}button{font:inherit;font-weight:600;margin-top:24px;padding:9px 18px;border:0;border-radius:8px;background:#f0b63a;color:#1d140d}button:focus-visible{outline:3px solid #f3e8cc;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<h1>Angka pemain Sisa Jalan 66</h1>
+<dl><div><dt>Orang yang main</dt><dd id="o">…</dd></div><div><dt>Total sesi main</dt><dd id="m">…</dd></div></dl>
+<h2>10 hari terakhir</h2>
+<table><thead><tr><th>Tanggal</th><th></th><th class="n">Orang</th><th class="n">Sesi</th></tr></thead><tbody id="t"></tbody></table>
+<p id="s" role="status"></p>
+<p>Satu orang dihitung per browser. Orang yang sama bisa kehitung dua kali kalau main di HP dan laptop, atau kalau data browsernya dihapus. Tanggal pakai WIB.</p>
+<button id="b">Muat ulang</button>
+</main>
+<script>
+var A='https://abacus.jasoncameron.dev/get/x7q2m9v4kd/',F=function(n){return n===null?'-':n.toLocaleString('id-ID');};
+// 404 berarti belum pernah ada yang dihitung (nol); gagal lainnya ditandai strip
+async function ambil(k){try{var r=await fetch(A+k,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(r.status===404)return 0;if(!r.ok)return null;return(await r.json()).value;}catch(e){return null;}}
+async function muat(){var b=document.getElementById('b'),s=document.getElementById('s');b.disabled=true;s.textContent='Ngambil angka...';var H=[];for(var i=0;i<10;i++){var d=new Date(Date.now()+7*36e5-i*864e5);H.push([d.toISOString().slice(0,10).replace(/-/g,''),d.toLocaleDateString('id-ID',{day:'numeric',month:'short',timeZone:'UTC'})]);}
+var q=await Promise.all([ambil('pemain'),ambil('main')].concat(H.map(function(h){return ambil('pemain-'+h[0]);}),H.map(function(h){return ambil('main-'+h[0]);})));
+document.getElementById('o').textContent=F(q[0]);document.getElementById('m').textContent=F(q[1]);var P=q.slice(2,12),M=q.slice(12),x=Math.max.apply(null,[1].concat(P.map(Number)));
+document.getElementById('t').innerHTML=H.map(function(h,i){return'<tr><td class="h">'+h[1]+'</td><td class="b">'+(P[i]?'<i style="width:'+(P[i]/x*100).toFixed(1)+'%"></i>':'')+'</td><td class="n">'+F(P[i])+'</td><td class="n">'+F(M[i])+'</td></tr>';}).join('');
+s.textContent=q.indexOf(null)>=0?'Sebagian angka gagal diambil. Tunggu 10 detik, terus muat ulang.':'';b.disabled=false;}
+document.getElementById('b').onclick=muat;muat();
+</script>
+</body></html>
