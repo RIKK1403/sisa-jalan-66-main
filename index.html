@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#120c08"><link rel="icon" href="data:,">
 <script>
 // laptop dan PC langsung masuk game; perangkat sentuh saja diberi tahu dulu sebelum mengunduh file besar
-var hp=matchMedia('(pointer:coarse)').matches;if(!hp)location.replace('main.html');
+var hp=matchMedia('(pointer:coarse)').matches;if(!hp)location.replace('main.html'+location.search);
 </script>
 <style>
 body{margin:0;min-height:100svh;background:#120c08;color:#f3e8cc;font:18px/1.5 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
@@ -27,6 +27,7 @@ a{color:#f3e8cc}.kecil{font-size:15px;margin:18px 0 0}
 <main>
 <h1>Sisa Jalan 66</h1>
 <p>Nyetir motor lewat Route 66, jaga badan sama mesin tetap hidup sampai Oatman. Gratis, nggak perlu install atau bikin akun.</p>
+<p id="ajak" hidden>Temen lo ngajak touring bareng. Kode room: <b></b></p>
 <a class="main" href="main.html">Main sekarang</a>
 <p class="kecil">Unduh 15 MB sekali di awal, mending pakai WiFi. Pegang HP-nya miring. Layarnya muter sendiri, walau rotasi HP lo dikunci.</p>
 <p class="kecil" id="ig" hidden>Lo lagi buka dari dalam Instagram. Bisa langsung main di sini. Kalau patah-patah, ketuk menu titik tiga di pojok, terus buka di Chrome atau Safari.</p>
@@ -35,6 +36,7 @@ a{color:#f3e8cc}.kecil{font-size:15px;margin:18px 0 0}
 </main>
 <script>
 if(/Instagram|FBAN|FBAV/.test(navigator.userAgent))document.getElementById('ig').hidden=false;
+var rm=/[?&]room=([2-9A-HJ-NP-Z]{5})(?=&|$)/i.exec(location.search);if(rm){var aj=document.getElementById('ajak');aj.hidden=false;aj.lastElementChild.textContent=rm[1].toUpperCase();var mn=document.querySelector('a.main');mn.href='main.html?room='+rm[1].toUpperCase();mn.textContent='Gabung touring';}
 document.getElementById('b').onclick=async function(){var u=location.origin+location.pathname;try{if(navigator.share)return await navigator.share({title:'Sisa Jalan 66',url:u});await navigator.clipboard.writeText(u);this.textContent='Link kesalin';}catch(e){if(e.name!=='AbortError')this.textContent='rikk1403.github.io/sisa-jalan-66-main';}};
 </script>
 </body>
