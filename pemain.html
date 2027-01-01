@@ -5,7 +5,8 @@
 *{box-sizing:border-box}html{background:#120d09}
 body{margin:0 auto;max-width:640px;padding:32px 20px calc(32px + env(safe-area-inset-bottom));color:var(--krem);font:17px/1.4 Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",Arial,sans-serif}
 h1{margin:0;font-size:22px;font-weight:600}h2{margin:36px 0 12px;font-size:18px;font-weight:600}p{margin:0}
-.besar{margin-top:22px;font-size:clamp(68px,22vw,120px);font-weight:600;line-height:1}
+.kini{margin-top:0;border-top:0;padding-top:0}.kini b{font-size:clamp(56px,17vw,88px);line-height:1}.rinci{margin-top:12px;min-height:1.4em}
+.besar{margin-top:0;font-size:clamp(68px,22vw,120px);font-weight:600;line-height:1}
 .ket{color:var(--krem2)}
 .dua{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;border-top:1px solid var(--garis);padding-top:18px}
 .dua b{display:block;font-size:34px;font-weight:600;line-height:1.15}
@@ -17,11 +18,16 @@ button{font:inherit;font-weight:600;padding:11px 20px;border:0;border-radius:8px
 .kecil{margin-top:22px;font-size:15px;color:var(--krem2)}
 </style></head><body>
 <h1>Sisa Jalan 66</h1>
+<h2>Sekarang</h2>
+<div class="dua kini"><div><b id="online">...</b><span class="ket">orang online</span></div><div><b id="room">...</b><span class="ket">room touring</span></div></div>
+<p class="ket rinci" id="rinci"></p>
+<h2>Semua</h2>
 <p class="besar" id="total">...</p><p class="ket">orang udah main</p>
 <div class="dua"><div><b id="hari">...</b><span class="ket">orang main hari ini</span></div><div><b id="main">...</b><span class="ket">kali dimainin</span></div></div>
 <h2>Orang per hari</h2><table><caption>Jumlah orang yang main tiap hari</caption><tbody id="isi"></tbody></table>
 <div class="bawah"><span class="ket" id="jam" role="status">Ngambil angka</span><button id="lagi">Perbarui</button></div>
 <p class="kecil">Dihitung per browser sejak 30 Desember 2026. Orang yang main di dua hari masuk hitungan dua-duanya, jadi jumlah per hari bisa lebih besar dari totalnya. Buka halaman ini nggak nambah hitungan.</p>
+<p class="kecil">Yang online itu orang yang game-nya lagi kebuka di layar, termasuk yang masih di menu. Room yang sepi ditinggal room master-nya nggak dihitung.</p>
 <script>
 (function(){
 var A='https://abacus.jasoncameron.dev/get/x7q2m9v4kd/',S='sisa-jalan-66-pemain',MULAI=Date.UTC(2026,11,30),HARI=864e5,$=function(i){return document.getElementById(i);};
@@ -39,6 +45,10 @@ function muat(){if(sibuk)return;sibuk=true;$('lagi').disabled=true;$('jam').text
     $('isi').textContent='';H.forEach(function(h,i){var r=$('isi').insertRow(),t=document.createElement('th'),b=document.createElement('div'),n;t.scope='row';t.textContent=i?new Date(h.d).toLocaleDateString('id-ID',{day:'numeric',month:'short',timeZone:'UTC'}):'Hari ini';r.appendChild(t);b.className='btg';b.style.width=100*(L[i]||0)/m+'%';r.insertCell().appendChild(b);n=r.insertCell();n.className='n';n.textContent=angka(L[i]);});
     try{localStorage.setItem(S,JSON.stringify(simpan));}catch(e){}
     $('jam').textContent=gagal?'Sebagian angka gagal diambil. Coba perbarui lagi.':'Diperbarui jam '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});sibuk=false;$('lagi').disabled=false;});}
-$('lagi').onclick=muat;muat();setInterval(function(){if(!document.hidden)muat();},60000);
+// angka sekarang, dari server room
+var K=(/^(localhost|127\.)/.test(location.hostname)?'http://127.0.0.1:8787':'https://sisa-jalan-66-room.vibebuild-studio.workers.dev')+'/angka';
+function kini(){var c=new AbortController(),t=setTimeout(function(){c.abort();},9000);fetch(K,{cache:'no-store',credentials:'omit',signal:c.signal}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(!Number.isFinite(j.o))throw 0;$('online').textContent=angka(j.o);$('room').textContent=angka(j.r);
+  $('rinci').textContent=(j.r?angka(j.m)+' orang lagi di room: '+angka(j.u)+' room umum, '+angka(j.r-j.u)+' room pribadi atau dikunci. ':'Belum ada room yang kebuka. ')+'Paling rame hari ini '+angka(j.p)+' orang online bareng.';}).catch(function(){$('online').textContent=$('room').textContent='-';$('rinci').textContent='Angka sekarang gagal diambil. Dicoba lagi sebentar lagi.';}).then(function(){clearTimeout(t);});}
+$('lagi').onclick=function(){muat();kini();};muat();kini();setInterval(function(){if(!document.hidden)muat();},60000);setInterval(function(){if(!document.hidden)kini();},30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)kini();});
 })();
 </script></body></html>

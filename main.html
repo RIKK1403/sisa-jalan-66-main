@@ -19,7 +19,7 @@ html{background:#120d09}
 if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k);};
 [Array,String,Object.getPrototypeOf(Int8Array)].forEach(function(K){if(!K.prototype.at)Object.defineProperty(K.prototype,'at',{configurable:true,writable:true,value:function(n){n=Math.trunc(n)||0;return this[n<0?n+this.length:n];}});});
 // UKURAN: panjang game.js sesudah dan sebelum dipadatkan, diisi bikin.mjs. Porsi unduhan di bar 85%, sisanya menyiapkan dunia.
-var U={url:'game.js?v=5b6df0f501',asli:23050451,padat:15235569},P=.85,D=document,E=D.getElementById('unduh'),q=function(s){return E.querySelector(s);};
+var U={url:'game.js?v=8ed2bd0153',asli:23054865,padat:15237461},P=.85,D=document,E=D.getElementById('unduh'),q=function(s){return E.querySelector(s);};
 D.documentElement.appendChild(E);// di luar body, supaya tetap tegak waktu permainan memutar halamannya
 var bar=q('i'),pr=q('.jalur'),per=q('b'),teks=q('.t'),kec=q('.k'),tbl=q('button'),akhir=0,coba=0,ke=0,jaga,selesai=false,siap=false,dibuka=false;
 function maju(p){p=Math.max(0,Math.min(1,p));bar.style.transform='scaleX('+p+')';var n=Math.floor(p*100);per.textContent=n+'%';pr.setAttribute('aria-valuenow',n);}
